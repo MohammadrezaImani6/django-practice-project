@@ -10,6 +10,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block content %}
+{% load blog_tags %}
 
 <!-- ====== Banner Start ====== -->
 <section class="ud-page-banner">
@@ -92,7 +93,7 @@
             <ul class="ud-blog-tags">
               {% for cat in post.category.all %}
               <li>
-                <a href="#">{{cat.name}}</a>
+                <a href="{% url 'blog:category' cat=cat.name%}">{{cat.name}}</a>
               </li>
               {% endfor %}
             </ul>

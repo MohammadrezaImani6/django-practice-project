@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from .forms import ContactForm
 
 
 def index(request):
@@ -10,4 +11,28 @@ def about(request):
 
 
 def contact(request):
-    return render(request, "website/contact.html")
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("website:contact")
+
+    else:
+        form = ContactForm()
+
+    contex = {"form": form}
+    return render(request, "website/contact.html", contex)
+
+
+def test(request):
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return render(request, "website/index.html")
+
+    else:
+        form = ContactForm()
+
+    contex = {"form": form}
+    return render(request, "website/test.html", contex)

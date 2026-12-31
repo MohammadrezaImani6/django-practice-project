@@ -17,3 +17,10 @@ def blog_details(request, pid):
     related_post = Post.objects.order_by("-id")[:3]
     contex = {"post": post, "posts": posts, "related_post": related_post}
     return render(request, "blog/blog-details.html", contex)
+
+
+def blog_category(request, cat):
+    posts = Post.objects.filter(status=True)
+    posts = posts.filter(category__name=cat)
+    contex = {"posts": posts}
+    return render(request, "blog/blog.html", contex)

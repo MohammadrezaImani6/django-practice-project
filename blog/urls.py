@@ -6,4 +6,5 @@ app_name = "blog"
 urlpatterns = [
     path("", blog, name="blog"),
     path("<int:pid>", blog_details, name="blog-details"),
+    path("category/<str:cat>", blog_category, name="category"),
 ]
